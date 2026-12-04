@@ -30,7 +30,7 @@ final class PanelJob {
 /// CBCentralManager, timers, callbacks and all published state use the main queue.
 /// Private SN and captured audio never enter event messages or diagnostic exports.
 final class KeeperModel: NSObject, ObservableObject, CBCentralManagerDelegate, CBPeripheralDelegate {
-    @Published var selectedPage: KeeperPage = .recording
+    @Published var selectedPage = KeeperPage.initial(arguments: CommandLine.arguments)
     @Published var statusText = "尚未连接"
     @Published var detailText = "点击开始后才会扫描；请先让 iPhone App 断开翻译棒。"
     @Published var isRunning = false

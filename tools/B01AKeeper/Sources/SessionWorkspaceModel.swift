@@ -17,7 +17,9 @@ final class SessionWorkspaceModel:ObservableObject {
     @Published var paidRepeatSession:SessionRecord?
     var recordingStateProvider:(()->Bool)?
     private var pendingMerges:[(directory:URL,root:URL)]=[]
-    private var localMergeActive=false
+    private(set) var localMergeActive=false
+    private var selectLatestRoot: URL?
+    private var indexGeneration = UUID()
     private var localMergeBatchFailed=false
     private var root:URL?
     private var work:Task<Void,Never>?
@@ -33,15 +35,37 @@ final class SessionWorkspaceModel:ObservableObject {
         return UserDefaults.standard.dictionary(forKey:"cloud.publicPreferences.v1") as? [String:String] ?? [:]
     }
     func refreshCloudAvailability(){hasCredentials = !isSmokeTest && vault.hasSavedCredentials()}
+    func openLatestRecording(root: URL) {
+        selectLatestRoot = root
+        refresh(root: root)
+    }
+
     func refresh(root:URL){
         self.root=root
+        if selectLatestRoot != root { selectLatestRoot = nil }
         guard !isSmokeTest else{sessions=[];return}
+        let indexToken = UUID()
+        indexGeneration = indexToken
         Task {
             do {
                 let rows=try await Task.detached(priority:.utility){try SessionLibrary.scan(root:root)}.value
-                guard self.root==root else{return};sessions=rows
+                guard self.root == root, indexGeneration == indexToken else { return };sessions=rows
+                if selectLatestRoot == root {
+                    selectLatestRoot = nil
+                    let latestID = rows.first {
+                        $0.segmentCount > 0 && ($0.state == .complete || $0.state == .incomplete || $0.state == .legacySplit)
+                    }?.id
+                    if latestID != selectedSessionID {
+                        products = [:]
+                        selectedSessionID = latestID
+                    }
+                }
                 if let selectedSessionID,!rows.contains(where:{$0.id==selectedSessionID}){self.selectedSessionID=nil;products=[:]}
-            }catch{message="暂时无法读取录音库，请确认保存位置仍在本机且可访问。"}
+            } catch {
+                guard self.root == root, indexGeneration == indexToken else { return }
+                if selectLatestRoot == root { selectLatestRoot = nil }
+                message = "暂时无法读取录音库，请确认保存位置仍在本机且可访问。"
+            }
         }
     }
     func recordingFinished(directory:URL,root:URL,queued:Bool=false){

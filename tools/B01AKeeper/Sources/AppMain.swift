@@ -12,6 +12,8 @@ final class KeeperAppDelegate: NSObject, NSApplicationDelegate {
     var audioProbe:AudioProbeRunner?
     var readOnlyProbe:ReadOnlyBluetoothProbe?
     var terminationPending=false
+    private var menuBar: RecorderMenuBarController?
+    var showKeeperWindow: (() -> Void)?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         workspace.recordingStateProvider={ [weak model] in
@@ -44,13 +46,18 @@ final class KeeperAppDelegate: NSObject, NSApplicationDelegate {
         if CommandLine.arguments.contains("--hardware-test") {
             probe=HardwareProbeRunner(model:model);probe?.start();return
         }
-        guard CommandLine.arguments.contains("--smoke-test") else { return }
+        guard CommandLine.arguments.contains("--smoke-test") else {
+            menuBar = RecorderMenuBarController(model: model, workspace: workspace) { [weak self] in
+                self?.showKeeperWindow?()
+            }
+            return
+        }
         // Own-process, offline UI only: never start Bluetooth or an audio session.
         ProductUISmoke.run(model:model,workspace:workspace)
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
-        true
+        false
     }
 
     func applicationShouldTerminate(_ sender:NSApplication)->NSApplication.TerminateReply {
@@ -145,9 +152,15 @@ struct KeeperEntryPoint {
 struct B01AKeeperApp: App {
     @NSApplicationDelegateAdaptor(KeeperAppDelegate.self) private var appDelegate
 
+    @Environment(\.openWindow) private var openWindow
+
     var body: some Scene {
         Window("小豹录音", id: "keeper") {
             KeeperView(model: appDelegate.model,workspace:appDelegate.workspace)
+                .onAppear {
+                    let open = openWindow
+                    appDelegate.showKeeperWindow = { open(id: "keeper") }
+                }
         }
         .defaultSize(width: 980, height: 780)
         .windowResizability(.contentMinSize)

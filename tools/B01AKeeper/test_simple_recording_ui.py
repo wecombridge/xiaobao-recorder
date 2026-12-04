@@ -4,6 +4,8 @@ import re
 
 ROOT = Path(__file__).parent
 VIEW = ROOT / 'Sources/KeeperView.swift'
+RECORDING = ROOT / 'Sources/ContinuousPresentation.swift'
+MENU = ROOT / 'Sources/RecorderMenuBar.swift'
 
 def source():
     return VIEW.read_text(encoding='utf-8')
@@ -42,7 +44,10 @@ def test_one_scroll_container_owns_all_pages_and_resets_route_identity():
 
 def test_start_requires_connection_without_engineering_qualification():
     gate=member('canStartContinuous')
-    assert 'model.canControl' in gate and '!model.hasPendingRestore' in gate and '!continuousBusy' in gate
+    shared_gate = RECORDING.read_text(encoding='utf-8').split('func canStartUserRecording', 1)[1].split('var recordingConsentMessage', 1)[0]
+    for view in (gate, MENU.read_text(encoding='utf-8')):
+        assert 'model.canStartUserRecording(workspaceBusy: workspace.isBusy)' in view
+    assert 'canControl && !hasPendingRestore && !workspaceBusy' in shared_gate
     assert 'liveTransportVerified' not in source() and 'continuousSourceConfirmed' not in source()
     assert 'model.startUserRecording()' in source()
 
@@ -94,6 +99,8 @@ def test_recording_warnings_are_global_and_timer_action_are_native_tested():
 
 def test_daily_start_confirmation_retains_consent_and_no_automatic_restart():
     text=source().split('case .continuousRecording:',1)[1].split('secondaryButton:',1)[0]
+    assert 'model.recordingConsentMessage' in text and 'model.recordingConsentMessage' in MENU.read_text(encoding='utf-8')
+    message = RECORDING.read_text(encoding='utf-8').split('var recordingConsentMessage', 1)[1].split('var continuousUserStatus', 1)[0]
     for expected in ['现场','同意','本机','自动唤醒','手动睡眠','断线','不自动恢复','随时停止','云转写需另行确认']:
-        assert expected in text
+        assert expected in message
     assert '自测' not in text and '先验证' not in text

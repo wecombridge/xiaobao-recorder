@@ -6,7 +6,7 @@ extension KeeperModel {
         let documents=FileManager.default.urls(for:.documentDirectory,in:.userDomainMask).first ?? FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Documents",isDirectory:true)
         return RecordingFolders.defaultRoot(documents:documents)
     }
-    private var userRecordingPresentation:RecordingPresentation {
+    var userRecordingPresentation:RecordingPresentation {
         if let session=continuousSession {
             let phase:RecordingPresentation.Phase
             if session.cancelled {phase=session.scope.startSubmittedAt==nil ? .failedToStart : .interrupted}
@@ -33,6 +33,15 @@ extension KeeperModel {
             sessionFailed:continuousEvidence["session_failed"] as? Bool == true,
             missingAudioFrames:(continuousEvidence["audio_missing_frames"] as? Int64) ?? 0)
     }
+    func canStartUserRecording(workspaceBusy: Bool) -> Bool {
+        canControl && !hasPendingRestore && !workspaceBusy
+    }
+
+    var recordingConsentMessage: String {
+        "请先取得现场人员同意。录音默认在本机保存，结束后合并；云转写需另行确认。可随时停止。期间保持Mac自动唤醒；手动睡眠或断线会结束，不自动恢复。"
+            + (canExportRecording ? "\n\n未另存的短录音将被清除，请先另存。" : "")
+    }
+
     var continuousUserStatus:String {userRecordingPresentation.status}
     var continuousUserWarning:String {
         if !continuousLaunchError.isEmpty {return continuousLaunchError}

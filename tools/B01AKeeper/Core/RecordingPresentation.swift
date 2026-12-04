@@ -3,9 +3,21 @@ import Foundation
 /// Plain-language recording state. Technical evidence stays in diagnostics.
 public struct RecordingPresentation {
     public enum Phase {case idle,preparing,waitingForAudio,recording,saving,interrupted,saved,incomplete,failedToStart}
+    private let phase: Phase
+    public var menuBarIsRecording: Bool { phase == .waitingForAudio || phase == .recording }
+    public var menuBarSymbol: String {
+        switch phase {
+        case .waitingForAudio, .recording: return "record.circle.fill"
+        case .preparing: return "ellipsis.circle"
+        case .saving: return "arrow.down.circle"
+        case .interrupted, .incomplete, .failedToStart: return "exclamationmark.triangle"
+        case .idle, .saved: return "mic"
+        }
+    }
     public let status:String
     public let warning:String
     public init(phase:Phase,remoteStopUnconfirmed:Bool=false,modeExitUnconfirmed:Bool=false,deviceEnded:Bool=false,sessionFailed:Bool=false,missingAudioFrames:Int64=0) {
+        self.phase = phase
         let gaps=max(0,missingAudioFrames)
         let gapText="\(gaps)帧（\(String(format:"%.2f",Double(gaps)*0.02))秒）音频缺口"
         if gaps>0,!sessionFailed,(phase == .saved || phase == .incomplete) {status="已保存（含音频缺口）"}

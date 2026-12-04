@@ -19,11 +19,10 @@ struct KeeperView: View {
         case continuousRecording
         var id: String { rawValue }
     }
-    private static var initialTab: KeeperPage { KeeperPage.initial(arguments: CommandLine.arguments) }
     private var continuousBusy: Bool { model.continuousActive || model.continuousSaving }
     private var controlsDisabled: Bool { !model.canControl || continuousBusy || model.isRecording }
     private var canStartContinuous: Bool {
-        model.canControl && !model.hasPendingRestore && !continuousBusy && !workspace.isBusy
+        model.canStartUserRecording(workspaceBusy: workspace.isBusy)
     }
     private var hasContinuousFolder: Bool {
         !model.continuousFolderText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -68,7 +67,6 @@ struct KeeperView: View {
         .frame(minWidth: 880, minHeight: 660)
         .background(Color(nsColor: .windowBackgroundColor))
         .onAppear {
-            model.selectedPage = Self.initialTab
             if volumeDraft == nil { volumeDraft = model.volumeValue }
             if sleepDraft == nil { sleepDraft = model.sleepSeconds }
             if lampDraft == nil { lampDraft = model.lampOn }
@@ -81,7 +79,7 @@ struct KeeperView: View {
             case .continuousRecording:
                 return Alert(
                     title: Text("开始录音？"),
-                    message: Text("请先取得现场人员同意。录音默认在本机保存，结束后合并；云转写需另行确认。可随时停止。期间保持Mac自动唤醒；手动睡眠或断线会结束，不自动恢复。" + (model.canExportRecording ? "\n\n未另存的短录音将被清除，请先另存。" : "")),
+                    message: Text(model.recordingConsentMessage),
                     primaryButton: .default(Text("开始录音")) {
                         guard canStartContinuous else { return }
                         model.startUserRecording()
