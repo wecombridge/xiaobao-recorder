@@ -1,0 +1,37 @@
+B01A local Siren decoder - source and modification notice
+
+This standalone helper derives tables and categorization code from FFmpeg
+n8.1.2 libavcodec/siren.c (Youness Alaoui 2012, Paul B Mahol 2018,
+Lynne 2019), licensed under LGPL version 2.1 or, at your option, later.
+The original source and COPYING.LGPLv2.1 are included beside this notice.
+No Polycom/libg7221 implementation source is incorporated into this product.
+That independent implementation was used only as a local validation oracle.
+
+Local modifications (2026): bounded standalone 40-byte frame I/O; safe
+bitreader and validation; separate legitimate maximum-rate spectral-budget
+exhaustion from invalid frames; reconstruct the entire affected region and
+later regions according to the coding model; corrected DCT-IV coordinate
+mapping, normalization, overlap-add, noise magnitude and random-bit placement;
+transactional RNG/overlap state; PCM16 output and checksum-paired timestamps.
+These are not zero-filled replacement frames or ignored errors.
+
+The helper links only the already-installed public libavutil API. No FFmpeg
+private ABI, APK library, audio upload, cloud service, or system FFmpeg change
+is used. It reads stdin and writes stdout/stderr only. The application's
+raw compressed recording is not changed.
+
+Rebuilding: from the parent SirenDecoderSource directory, run:
+  python3 build_native_decoder.py --output ./B01ASirenDecoder
+Required: Xcode command-line clang and the existing Homebrew libavutil headers
+and library. The script never downloads or installs dependencies. Source is
+provided so this helper can be inspected, modified and rebuilt under its
+license. Replacing a signed app resource requires re-signing your own app copy.
+
+Reference behavior and validation provenance:
+https://raw.githubusercontent.com/FFmpeg/FFmpeg/n8.1.2/libavcodec/siren.c
+https://github.com/Lastique/libg7221/tree/e7db1cc39e3fe37d8dda328a69eb523115f0fd32
+The second project's separate license does not become this product's license.
+16 kbps use is a supported Siren implementation variant, not a claim that the
+ITU G.722.1 main text specifies that rate. PCM verification uses independent
+reference vectors and mathematically generated tones, with <=1 PCM LSB
+floating-point tolerance, rather than treating legacy FFmpeg output as golden.

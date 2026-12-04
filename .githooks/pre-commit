@@ -1,0 +1,9 @@
+#!/bin/sh
+# Stage checks use the exact index snapshot, not unstaged editor buffers.
+set -eu
+root=$(git rev-parse --show-toplevel)
+profile=$(git config --local --get xiaobao.privateProfile || :)
+if [ -n "$profile" ]; then
+    exec python3 "$root/tools/privacy_gate.py" --index --private-profile "$profile"
+fi
+exec python3 "$root/tools/privacy_gate.py" --index

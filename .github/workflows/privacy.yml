@@ -1,0 +1,21 @@
+name: Source privacy gate
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out all reachable history
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Audit public working tree
+        run: python3 tools/privacy_gate.py --working-tree
+      - name: Audit reachable history and author metadata
+        run: python3 tools/privacy_gate.py --history
+      - name: Test privacy guard on synthetic repositories
+        run: python3 -m unittest discover -s tools -p test_privacy_gate.py

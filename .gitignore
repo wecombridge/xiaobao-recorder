@@ -1,0 +1,86 @@
+# Local credentials and any future login results: never commit.
+/auth.md
+/research/private/
+
+# Third-party samples/decompiled resources can contain embedded credentials.
+/research/apk/
+/research/jadx/
+/research/cmcm/jadx/
+/research/cmcm/unpacked/
+/research/cmcm/unpacked-jadx/
+/research/cmcm/alternate/
+/research/cmcm/alternate-jadx/
+
+# Local test artifacts.
+__pycache__/
+.pytest_cache/
+.coverage
+/tools/B01AKeeper/.build/
+/tools/B01AKeeper/dist/
+.DS_Store
+
+# Machine-local signing, credentials, and editor/package-manager state.
+.signing-identity
+config.json
+localconfig.js
+session-*/
+/recordings/
+.env
+.env.*
+*.p12
+*.pfx
+*.pem
+*.key
+*.keychain
+*.keychain-db
+.swiftpm/
+
+# Actual capture/diagnostic evidence and personal device photographs stay local.
+/research/evidence/
+/IMG_5113.HEIC
+/IMG_5113.png
+*.wav
+*.siren
+*.pcm
+*.pcm16le
+*.s16le
+*.m4a
+*.mp3
+*.g722
+*.raw
+
+# Download inventories, raw third-party pages and tool logs are reproducible inputs.
+/research/cmcm/*.json
+/research/cmcm/*.html
+/research/cmcm/*.log
+*.apk
+*.ipa
+*.dmg
+*.zip
+*.profraw
+*.profdata
+
+# Explicit, provenance-documented public/synthetic codec test vectors (not recordings).
+!/tools/B01AKeeper/Tests/Fixtures/SirenReference/tone0.g722
+!/tools/B01AKeeper/Tests/Fixtures/SirenReference/tone0.ref.s16le
+!/tools/B01AKeeper/Tests/Fixtures/SirenReference/tone1.g722
+!/tools/B01AKeeper/Tests/Fixtures/SirenReference/tone1.ref.s16le
+!/tools/B01AKeeper/Tests/Fixtures/SirenReference/synthetic_encoder_saturation.g722
+!/tools/B01AKeeper/Tests/Fixtures/SirenReference/synthetic_encoder_saturation.s16le
+!/tools/B01AKeeper/Tests/Fixtures/SirenReference/checknetwork_en.s16le
+!/tools/B01AKeeper/Tests/Fixtures/SirenReference/power_not_good_en.s16le
+!/tools/B01AKeeper/Tests/Fixtures/SirenReference/checknetwork_en.g722
+!/tools/B01AKeeper/Tests/Fixtures/SirenReference/power_not_good_en.g722
+
+# Device/build identity stays on this machine, never in public source or raw logs.
+.build/
+dist/
+local-profile.json
+DeviceProfile.json
+*.private.json
+*.b01araw
+*.log
+transcript.txt
+transcript.json
+summary.md
+minutes.md

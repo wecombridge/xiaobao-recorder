@@ -1,0 +1,27 @@
+[
+  {
+    "file": "pjsip-g7221-doc.txt",
+    "url": "https://docs.pjsip.org/en/latest/api/generated/pjmedia/group/group__PJMED__G7221__CODEC.html",
+    "sha256": "55152e8a96fa0ed721c1931f3175ffc86cf117f5519d8cff541ba30213056911"
+  },
+  {
+    "file": "pjsip-defs.h",
+    "url": "https://raw.githubusercontent.com/pjsip/pjproject/master/third_party/g7221/common/defs.h",
+    "sha256": "cd699271de64e072f678173d850b8024a21ff725f5273d7ffa1c5f6327d5be1f"
+  },
+  {
+    "file": "pjsip-g7221.c",
+    "url": "https://raw.githubusercontent.com/pjsip/pjproject/master/pjmedia/src/pjmedia-codec/g7221.c",
+    "sha256": "2367020933322b0d02536de482c3dacd356084098f2dbe6b26828d6dae2aafd7"
+  },
+  {
+    "file": "libg7221-COPYING",
+    "url": "https://raw.githubusercontent.com/Lastique/libg7221/master/COPYING",
+    "sha256": "26cc5f718279b45dbe34e25a2d29b2c8ca487bd9ab11b2d68c9318ff59d5c645"
+  },
+  {
+    "file": "libg7221-decode.c",
+    "url": "https://raw.githubusercontent.com/Lastique/libg7221/master/src/decoder.c",
+    "sha256": "56acb1ee36bd13babe0bcd08d80ccd60fde66fcd0a6e6295b74edaacd7af4c28"
+  }
+]

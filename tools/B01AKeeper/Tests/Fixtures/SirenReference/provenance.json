@@ -1,0 +1,54 @@
+{
+  "reference_commit": "e7db1cc39e3fe37d8dda328a69eb523115f0fd32",
+  "oracle": "libg7221 float reference, temporary local validation only; no reference source included",
+  "format": "mono 16000Hz PCM16LE",
+  "tones": "tone0 1000Hz; tone1 500/1500/3000Hz; 50 frames each; generated mathematically, no private audio",
+  "synthetic_saturation": "reference encoder-generated frame292, rate15, actual budget exhaustion, accepted without error concealment",
+  "public_prompt_reference": "derived locally from already-public APK fixture; test-only, not included in app bundle",
+  "pcm_tolerance_lsb": 1,
+  "files": {
+    "tone0.g722": {
+      "bytes": 2000,
+      "sha256": "8925531c13ace56d23d8d4b4e890376391a56914a0c29db5209b0a58af2badfe"
+    },
+    "tone0.ref.s16le": {
+      "bytes": 32000,
+      "sha256": "770d7cb9fb414c086beef2982edc5dea68a110362df3c5a6d446f3d651b867db"
+    },
+    "tone1.g722": {
+      "bytes": 2000,
+      "sha256": "58aeafdf9bf17dc113be6a27e298b396e65eb53c53878cd526c8e2a754edb336"
+    },
+    "tone1.ref.s16le": {
+      "bytes": 32000,
+      "sha256": "1146f20093bf53cbaf22c37733ca0baa6346cb65a2022e8c475535b541ee1749"
+    },
+    "synthetic_encoder_saturation.g722": {
+      "bytes": 40,
+      "sha256": "90209bb06b68bf7cb392186421846360162a4efe835f6bc92b78bf09847fd305"
+    },
+    "synthetic_encoder_saturation.s16le": {
+      "bytes": 640,
+      "sha256": "58e92e72e0761bb1cd01c1905a381f208aac49ccbe3cf06acf97b7623a786fe5"
+    },
+    "checknetwork_en.s16le": {
+      "bytes": 144640,
+      "sha256": "d1f14407e959f1f40c9dbd942ab2fd5bb3243d4776184302ea0d45ecec54d8d4"
+    },
+    "power_not_good_en.s16le": {
+      "bytes": 95360,
+      "sha256": "167656ebb9489e9f41f4407b568e495e29fb2e8d6cdcacd32e9be1e1470ec913"
+    },
+    "checknetwork_en.g722": {
+      "bytes": 9040,
+      "sha256": "0f038f1449c7d97b651605132c0db92cea23601e38af96ec040e1e55b45b65bb",
+      "origin": "already-public APK prompt; test-only; not private user recording"
+    },
+    "power_not_good_en.g722": {
+      "bytes": 5960,
+      "sha256": "5799d95dd5caff572383fcb83c8bb42d4834731357c5e2a84e73a67c95824fda",
+      "origin": "already-public APK prompt; test-only; not private user recording"
+    }
+  },
+  "public_prompt_compressed_fixtures": "Original public prompt streams included alongside their existing PCM reference; no decompiled APK or user audio is included."
+}

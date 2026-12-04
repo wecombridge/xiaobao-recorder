@@ -1,0 +1,5 @@
+# Codec oracle vectors and application artwork are binary, never text-normalized.
+*.g722 binary
+*.s16le binary
+*.icns binary
+*.png binary

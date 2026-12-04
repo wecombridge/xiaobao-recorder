@@ -1,0 +1,9 @@
+#!/bin/sh
+# Includes old reachable commits: a clean new tip alone is not a clean history.
+set -eu
+root=$(git rev-parse --show-toplevel)
+profile=$(git config --local --get xiaobao.privateProfile || :)
+if [ -n "$profile" ]; then
+    exec python3 "$root/tools/privacy_gate.py" --history --private-profile "$profile"
+fi
+exec python3 "$root/tools/privacy_gate.py" --history
